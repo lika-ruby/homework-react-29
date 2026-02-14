@@ -1,12 +1,20 @@
-import React, { useContext } from "react";
-import { ContactsContext } from "../../contexts/ContactsContext.jsx";
+import { useDispatch, useSelector } from "react-redux";
+import { restoreContact } from "../../redux/actions";
 import { Button } from "./RestoreButton.js";
 
 export const RestoreButton = () => {
-  const { restoreNumber } = useContext(ContactsContext);
+  const dispatch = useDispatch();
+  const lastDeletedContact = useSelector((state) => state.lastDeletedContact);
+
+  const handleRestore = () => {
+    if (lastDeletedContact) {
+      dispatch(restoreContact(lastDeletedContact.id));
+    }
+  };
+
   return (
-    <Button onClick={restoreNumber} id="restore-button" type="button">
-      Restore last deleted contacts
+    <Button onClick={handleRestore} id="restore-button" type="button">
+      Restore last deleted contact
     </Button>
   );
 };

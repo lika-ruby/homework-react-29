@@ -1,10 +1,10 @@
 import { Form, Labels, Label, Input, Button } from "./ContactForm.js";
 import { useState } from "react";
-import React, { useContext } from "react";
-import { ContactsContext } from "../../contexts/ContactsContext.jsx";
+import { useDispatch } from "react-redux";
+import { addContact } from "../../redux/actions.js";
 
 export const ContactForm = () => {
-  const { addNumber } = useContext(ContactsContext);
+  const dispatch = useDispatch();
 
   const [name, setName] = useState("");
   const [number, setNumber] = useState("");
@@ -22,7 +22,7 @@ export const ContactForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    addNumber({ name, number });
+    dispatch(addContact(name, number));
     setName("");
     setNumber("");
   };

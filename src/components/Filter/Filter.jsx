@@ -1,12 +1,14 @@
 import { Label, Input } from "./Filter";
 
-import React, { useContext } from "react";
-import { ContactsContext } from "../../contexts/ContactsContext.jsx";
+import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { setFilter } from "../../redux/actions";
 
 export const Filter = () => {
-  const { filter, setNewFilter } = useContext(ContactsContext);
+  const dispatch = useDispatch();
+  const filter = useSelector((state) => state.filter);
   const handleChange = (e) => {
-    setNewFilter(e.target.value);
+    dispatch(setFilter(e.target.value));
   };
 
   return (

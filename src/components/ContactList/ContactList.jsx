@@ -5,18 +5,25 @@ import { EmptyMessage } from "../EmptyMessage/EmptyMessage.jsx";
 import { Container } from "../Container/Container.jsx";
 
 import { RestoreButton } from "../RestoreButton/RestoreButton.jsx";
-import React, { useContext } from "react";
-import { ContactsContext } from "../../contexts/ContactsContext.jsx";
+import { useSelector } from "react-redux";
 
 export const ContactList = () => {
-  const { filterNumber, lastDeletedContacts } = useContext(ContactsContext);
-  const contacts = filterNumber();
+  const allContacts = useSelector((state) => state.contacts);
+  const filter = useSelector((state) => state.filter);
+  const lastDeletedContact = useSelector((state) => state.lastDeletedContact); // правильно
+
+  const contacts = filter
+    ? allContacts.filter((cont) =>
+        cont.name.toLowerCase().includes(filter.toLowerCase())
+      )
+    : allContacts;
+
   return (
     <Container>
       <Wrapper>
         <Title>Your Contacts</Title>
         <Filter />
-        {filterNumber().length === 0 ? (
+        {contacts.length === 0 ? (
           <EmptyMessage />
         ) : (
           <List>
@@ -30,7 +37,7 @@ export const ContactList = () => {
             ))}
           </List>
         )}
-        {lastDeletedContacts.current ? <RestoreButton /> : ""}
+        {lastDeletedContact && <RestoreButton />}
       </Wrapper>
     </Container>
   );

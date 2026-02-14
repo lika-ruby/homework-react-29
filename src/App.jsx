@@ -5,17 +5,13 @@ import { Footer } from "./components/Footer/Footer.jsx";
 import { GlobalStyle } from "./GlobalStyles.js";
 import { Main } from "./App.js";
 
-import { ContactsProvider } from "./contexts/ContactsContext.jsx";
-
 export const App = () => {
   return (
     <Main className="App">
       <GlobalStyle />
-      <ContactsProvider>
-        <Hero />
-        <ContactList />
-        <Footer />
-      </ContactsProvider>
+      <Hero />
+      <ContactList />
+      <Footer />
     </Main>
   );
 };
