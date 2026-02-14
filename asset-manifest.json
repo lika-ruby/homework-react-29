@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/homework-react-29/static/css/main.f855e6bc.css",
+    "main.js": "/homework-react-29/static/js/main.c6bc0523.js",
+    "static/media/footer-photo.webp": "/homework-react-29/static/media/footer-photo.5b7f4613ee1508d6cce4.webp",
+    "static/media/hero-photo.webp": "/homework-react-29/static/media/hero-photo.c7ef63dd1f9ed46dda50.webp",
+    "index.html": "/homework-react-29/index.html",
+    "main.f855e6bc.css.map": "/homework-react-29/static/css/main.f855e6bc.css.map",
+    "main.c6bc0523.js.map": "/homework-react-29/static/js/main.c6bc0523.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f855e6bc.css",
+    "static/js/main.c6bc0523.js"
+  ]
+}
